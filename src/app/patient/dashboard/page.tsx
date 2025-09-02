@@ -3,17 +3,21 @@
 import Container from "@/components/Container";
 import Loader from "@/components/Loader";
 import { useGetAllDoctorsQuery } from "@/redux/api/doctorApi";
-import checkUrl from "@/utils/checkUrl";
-import Image from "next/image";
-import avatar from "@/assets/male-doctor-avatar.jpg";
 import Pagination from "@/components/Pagination";
 import { useState } from "react";
+import PaginationSection from "@/components/PaginationSection";
+import SpecializationSelect from "./components/SpecializationSelect";
+import TableSearch from "@/components/TableSearch";
 
 const DoctorDashboardPage = () => {
     const [page, setPage] = useState(1);
+    const [specialization, setSpecialization] = useState("");
+    const [search, setSearch] = useState("");
     const { data: doctorsData, isLoading } = useGetAllDoctorsQuery({
         page,
         limit: 10,
+        specialization,
+        search,
     });
 
     if (isLoading) {
@@ -23,9 +27,17 @@ const DoctorDashboardPage = () => {
     return (
         <Container>
             <div className="py-8">
-                <h1 className="text-3xl font-bold text-gray-800 mb-6">
-                    Available Doctors
-                </h1>
+                <div className="flex items-center justify-between">
+                    <h1 className="text-3xl font-bold text-gray-800 mb-6">
+                        Available Doctors
+                    </h1>
+                    <div className="flex gap-2">
+                        <SpecializationSelect
+                            setSpecialization={setSpecialization}
+                        />
+                        <TableSearch setSearch={setSearch} />
+                    </div>
+                </div>
 
                 {doctorsData?.doctors && doctorsData.doctors.length > 0 ? (
                     <div className="overflow-x-auto shadow-lg rounded-lg">
@@ -85,33 +97,7 @@ const DoctorDashboardPage = () => {
                     </div>
                 )}
 
-                {doctorsData?.meta && (
-                    <div className="mt-2 flex items-center justify-between">
-                        <div className="text-sm text-gray-700">
-                            Showing{" "}
-                            <span className="font-medium">
-                                {doctorsData.meta.page}
-                            </span>{" "}
-                            of{" "}
-                            <span className="font-medium">
-                                {doctorsData.meta.totalPages}
-                            </span>{" "}
-                            pages
-                        </div>
-                        <Pagination
-                            currentPage={page}
-                            setPage={setPage}
-                            totalPage={doctorsData.meta.totalPages}
-                        />
-                        <div className="text-sm text-gray-700">
-                            Total:{" "}
-                            <span className="font-medium">
-                                {doctorsData.meta.total}
-                            </span>{" "}
-                            doctors
-                        </div>
-                    </div>
-                )}
+                <PaginationSection meta={doctorsData?.meta} setPage={setPage} />
             </div>
         </Container>
     );
