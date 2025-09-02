@@ -3,11 +3,12 @@
 import Container from "@/components/Container";
 import Loader from "@/components/Loader";
 import { useGetAllDoctorsQuery } from "@/redux/api/doctorApi";
-import Pagination from "@/components/Pagination";
 import { useState } from "react";
 import PaginationSection from "@/components/PaginationSection";
 import SpecializationSelect from "./components/SpecializationSelect";
 import TableSearch from "@/components/TableSearch";
+import Image from "next/image";
+import avatar from "@/assets/male-doctor-avatar.jpg";
 
 const DoctorDashboardPage = () => {
     const [page, setPage] = useState(1);
@@ -15,7 +16,7 @@ const DoctorDashboardPage = () => {
     const [search, setSearch] = useState("");
     const { data: doctorsData, isLoading } = useGetAllDoctorsQuery({
         page,
-        limit: 10,
+        limit: 12,
         specialization,
         search,
     });
@@ -34,57 +35,59 @@ const DoctorDashboardPage = () => {
                     <div className="flex gap-2">
                         <SpecializationSelect
                             setSpecialization={setSpecialization}
+                            setPage={setPage}
                         />
-                        <TableSearch setSearch={setSearch} />
+                        <TableSearch setSearch={setSearch} setPage={setPage} />
                     </div>
                 </div>
 
                 {doctorsData?.doctors && doctorsData.doctors.length > 0 ? (
-                    <div className="overflow-x-auto shadow-lg rounded-lg">
-                        <table className="min-w-full bg-white border border-gray-200">
-                            <thead className="bg-gray-50">
-                                <tr>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Name
-                                    </th>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Email
-                                    </th>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Specialization
-                                    </th>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                        Action
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody className="bg-white divide-y divide-gray-200">
-                                {doctorsData.doctors.map((doctor) => (
-                                    <tr
-                                        key={doctor.id}
-                                        className="hover:bg-gray-50 transition-colors"
-                                    >
-                                        <td className="px-6 py-4 whitespace-nowrap ml-4 text-sm font-medium text-gray-900">
-                                            {doctor.name}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap ml-4 text-sm font-medium text-gray-900">
-                                            {doctor.email}
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap">
-                                            <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
-                                                {doctor.specialization ||
-                                                    "General"}
-                                            </span>
-                                        </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                            <button className="text-green-600 hover:text-green-900 px-3 py-1 border border-green-600 rounded hover:bg-green-50 transition-colors">
-                                                Book Appointment
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        {doctorsData.doctors.map((doctor) => (
+                            <div
+                                key={doctor.id}
+                                className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-gray-200"
+                            >
+                                <div className="p-6">
+                                    {/* Profile Photo */}
+                                    <div className="flex justify-center mb-4">
+                                        <div className="w-20 h-20 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center relative">
+                                            <Image
+                                                src={avatar}
+                                                alt={`Dr. ${doctor.name}`}
+                                                width={80}
+                                                height={80}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {/* Doctor Name */}
+                                    <h3 className="text-lg font-semibold text-gray-900 text-center mb-2">
+                                        Dr. {doctor.name}
+                                    </h3>
+
+                                    {/* Email */}
+                                    <p className="text-sm text-gray-600 text-center mb-3 truncate">
+                                        {doctor.email}
+                                    </p>
+
+                                    {/* Specialization */}
+                                    <div className="flex justify-center mb-4">
+                                        <span className="inline-flex px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                                            {doctor.specialization || "General"}
+                                        </span>
+                                    </div>
+
+                                    {/* Book Appointment Button */}
+                                    <div className="flex justify-center">
+                                        <button className="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+                                            Book Appointment
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 ) : (
                     <div className="text-center py-12">

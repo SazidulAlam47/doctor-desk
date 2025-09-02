@@ -1,13 +1,15 @@
 import { SelectOptions } from "@/components/form/DSelect";
 import { useGetAllSpecializationsQuery } from "@/redux/api/specializationApi";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, ChangeEvent } from "react";
 
 type SpecializationSelectProps = {
     setSpecialization: Dispatch<SetStateAction<string>>;
+    setPage: Dispatch<SetStateAction<number>>;
 };
 
 const SpecializationSelect = ({
     setSpecialization,
+    setPage,
 }: SpecializationSelectProps) => {
     const { data: specializations, isLoading } =
         useGetAllSpecializationsQuery(undefined);
@@ -17,15 +19,20 @@ const SpecializationSelect = ({
             value: spec,
             label: spec,
         })) || [];
+
+    const handelSelect = (e: ChangeEvent<HTMLSelectElement>) => {
+        setSpecialization(e.target.value);
+        setPage(1);
+    };
+
     return (
         <select
             className="rounded-md border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600"
             disabled={isLoading}
-            onChange={(e) => setSpecialization(e.target.value)}
+            onChange={handelSelect}
+            defaultValue=""
         >
-            <option value="" selected>
-                All Specialization
-            </option>
+            <option value="">All Specialization</option>
             {specializationOptions.map((option) => (
                 <option key={option.value} value={option.value}>
                     {option.label}

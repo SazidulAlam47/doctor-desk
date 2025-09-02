@@ -3,15 +3,17 @@ import { CiSearch } from "react-icons/ci";
 
 type TableSearchProps = {
     setSearch: Dispatch<SetStateAction<string>>;
+    setPage: Dispatch<SetStateAction<number>>;
 };
 
-const TableSearch = ({ setSearch }: TableSearchProps) => {
+const TableSearch = ({ setSearch, setPage }: TableSearchProps) => {
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const form = e.currentTarget;
         const data = new FormData(form);
         const value = (data.get("search") ?? "").toString().trim();
         setSearch(value);
+        setPage(1);
     };
     return (
         <form onSubmit={handleSubmit} className="relative w-full max-w-md">
