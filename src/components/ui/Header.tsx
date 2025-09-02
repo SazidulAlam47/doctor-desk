@@ -2,10 +2,12 @@ import Link from "next/link";
 import Container from "../Container";
 import Image from "next/image";
 import logo from "@/assets/logo.png";
-import { getUser } from "@/utils/user";
-import HeaderNav from "./HeaderNav";
+import dynamic from "next/dynamic";
 
 const Header = () => {
+    const HeaderNav = dynamic(() => import("./HeaderNav"), {
+        ssr: false,
+    });
     return (
         <Container asChild>
             <header className="py-6 flex items-center justify-between">

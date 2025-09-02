@@ -8,7 +8,7 @@ import { patientRegisterSchema } from "@/schemas/auth.schema";
 import {
     useLoginMutation,
     useRegisterPatientMutation,
-} from "@/redux/api/auth.api";
+} from "@/redux/api/authApi";
 import { toast } from "sonner";
 import { setToLocalStorage } from "@/utils/localStorage";
 import { authKey } from "@/constants/auth.constant";

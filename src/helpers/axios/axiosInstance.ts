@@ -27,6 +27,12 @@ axiosInstance.interceptors.response.use(
     function (response) {
         const responseObject: TResponseSuccessType = {
             data: response?.data?.data,
+            meta: {
+                page: response?.data.page,
+                limit: response?.data.limit,
+                total: response?.data.total,
+                totalPages: response?.data.totalPages,
+            },
         };
         return responseObject;
     },

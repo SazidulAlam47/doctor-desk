@@ -10,7 +10,7 @@ import { useGetAllSpecializationsQuery } from "@/redux/api/specializationApi";
 import {
     useLoginMutation,
     useRegisterDoctorMutation,
-} from "@/redux/api/auth.api";
+} from "@/redux/api/authApi";
 import {
     authKey,
     doctorRegisterDefaultValues,

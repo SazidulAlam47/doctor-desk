@@ -10,7 +10,7 @@ import {
     loginDefaultValues,
     roleOptions,
 } from "@/constants/auth.constant";
-import { useLoginMutation } from "@/redux/api/auth.api";
+import { useLoginMutation } from "@/redux/api/authApi";
 import { loginSchema } from "@/schemas/auth.schema";
 import { setCookies } from "@/services/actions/cookiesAction";
 import { setToLocalStorage } from "@/utils/localStorage";
