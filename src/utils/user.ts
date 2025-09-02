@@ -1,15 +1,16 @@
+import { removeCookies } from "@/services/actions/cookiesAction";
+import { decodeToken } from "./jwt";
 import { getFromLocalStorage, removeFromLocalStorage } from "./localStorage";
-import { jwtDecode } from "jwt-decode";
 import { authKey } from "@/constants/auth.constant";
 
 export const getUser = () => {
     const token = getFromLocalStorage(authKey);
-    if (!token) return null;
-    const decoded = jwtDecode(token);
+    const decoded = decodeToken(token);
     return decoded;
 };
 
 export const userLogout = async () => {
     removeFromLocalStorage(authKey);
+    await removeCookies(authKey);
     return null;
 };

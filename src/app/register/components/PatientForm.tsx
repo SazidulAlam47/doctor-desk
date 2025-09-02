@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { setToLocalStorage } from "@/utils/localStorage";
 import { authKey } from "@/constants/auth.constant";
 import { useRouter } from "next/navigation";
+import { setCookies } from "@/services/actions/cookiesAction";
 
 const PatientForm = () => {
     const [registerPatient] = useRegisterPatientMutation();
@@ -32,6 +33,7 @@ const PatientForm = () => {
                 const token = loginRes.token;
                 if (token) {
                     setToLocalStorage(authKey, token);
+                    await setCookies(authKey, token);
                     router.push("/patient/dashboard");
                     toast.success("Login successful!", { id: toastId });
                 }

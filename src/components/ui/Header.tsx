@@ -2,6 +2,8 @@ import Link from "next/link";
 import Container from "../Container";
 import Image from "next/image";
 import logo from "@/assets/logo.png";
+import { getUser } from "@/utils/user";
+import HeaderNav from "./HeaderNav";
 
 const Header = () => {
     return (
@@ -16,21 +18,7 @@ const Header = () => {
                         className="w-12"
                     />
                 </Link>
-
-                <nav className="flex items-center gap-3">
-                    <Link
-                        href="/login"
-                        className="text-sm text-gray-700 hover:text-gray-900"
-                    >
-                        Login
-                    </Link>
-                    <Link
-                        href="/register"
-                        className="rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
-                    >
-                        Register
-                    </Link>
-                </nav>
+                <HeaderNav />
             </header>
         </Container>
     );

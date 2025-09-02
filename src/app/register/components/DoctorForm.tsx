@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { setToLocalStorage } from "@/utils/localStorage";
+import { setCookies } from "@/services/actions/cookiesAction";
 
 const DoctorForm = () => {
     const { data: specializations, isLoading } =
@@ -40,6 +41,7 @@ const DoctorForm = () => {
                 const token = loginRes.token;
                 if (token) {
                     setToLocalStorage(authKey, token);
+                    await setCookies(authKey, token);
                     router.push("/doctor/dashboard");
                     toast.success("Login successful!", { id: toastId });
                 }

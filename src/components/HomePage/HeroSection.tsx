@@ -8,10 +8,10 @@ const HeroSection = () => {
         <Container asChild>
             <section className="py-16 grid grid-cols-1 md:grid-cols-2 items-center">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                    <h1 className="max-w-xl text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
                         Book and manage appointments with ease
                     </h1>
-                    <p className="mt-3 max-w-2xl text-gray-600">
+                    <p className="max-w-xl mt-3 text-gray-600">
                         A simple, modern interface for patients and doctors to
                         schedule, track, and update appointments.
                     </p>

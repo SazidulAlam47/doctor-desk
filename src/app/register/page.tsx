@@ -11,7 +11,7 @@ const RegisterPage = () => {
     const [activeTab, setActiveTab] = useState<"PATIENT" | "DOCTOR">("PATIENT");
 
     return (
-        <Container>
+        <Container className="min-h-[calc(100dvh-200px)]">
             <div className="mx-auto max-w-lg py-10">
                 <SectionHeading
                     title="Create your account"

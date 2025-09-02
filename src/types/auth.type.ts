@@ -1,8 +1,10 @@
+export type TRole = "DOCTOR" | "PATIENT";
+
 export type TUser = {
     id: string;
     name: string;
     email: string;
-    role: string;
+    role: TRole;
     photo_url: any;
     specialization: any;
 };

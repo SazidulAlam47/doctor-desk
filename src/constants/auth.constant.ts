@@ -1,3 +1,5 @@
+import { SelectOptions } from "@/components/form/DSelect";
+
 export const authKey = "token";
 
 export const doctorRegisterDefaultValues = {
@@ -7,3 +9,20 @@ export const doctorRegisterDefaultValues = {
     specialization: "",
     photo_url: undefined,
 };
+
+export const loginDefaultValues = {
+    email: "",
+    password: "",
+    role: "",
+};
+
+export const roleOptions: SelectOptions = [
+    {
+        label: "Patient",
+        value: "PATIENT",
+    },
+    {
+        label: "Doctor",
+        value: "DOCTOR",
+    },
+];

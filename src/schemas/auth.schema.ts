@@ -24,3 +24,11 @@ export const doctorRegisterSchema = z.object({
         .string({ message: "Please select a specialization" })
         .min(1, "Please select a specialization"),
 });
+
+export const loginSchema = z.object({
+    email: z.email("Please enter a valid email"),
+    password: z
+        .string({ message: "Please enter your password" })
+        .min(1, "Please enter your password"),
+    role: z.string().min(1, "Please select your role"),
+});
