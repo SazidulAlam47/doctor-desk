@@ -6,27 +6,65 @@ import DSelect, { SelectOptions } from "@/components/form/DSelect";
 import { FieldValues } from "react-hook-form";
 import { doctorRegisterSchema } from "@/schemas/auth.schema";
 import Button from "@/components/Button";
+import { useGetAllSpecializationsQuery } from "@/redux/api/specializationApi";
+import {
+    useLoginMutation,
+    useRegisterDoctorMutation,
+} from "@/redux/api/auth.api";
+import {
+    authKey,
+    doctorRegisterDefaultValues,
+} from "@/constants/auth.constant";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { setToLocalStorage } from "@/utils/localStorage";
 
 const DoctorForm = () => {
-    const handleDoctorRegister = (data: FieldValues) => {
-        console.log(data);
+    const { data: specializations, isLoading } =
+        useGetAllSpecializationsQuery(undefined);
+
+    const [registerDoctor] = useRegisterDoctorMutation();
+    const [login] = useLoginMutation();
+    const router = useRouter();
+
+    const handleDoctorRegister = async (data: FieldValues) => {
+        const toastId = toast.loading("Creating account...");
+        try {
+            const registerRes = await registerDoctor(data).unwrap();
+            if (registerRes) {
+                const loginRes = await login({
+                    email: registerRes.email,
+                    password: data.password,
+                    role: "DOCTOR",
+                }).unwrap();
+                const token = loginRes.token;
+                if (token) {
+                    setToLocalStorage(authKey, token);
+                    router.push("/doctor/dashboard");
+                    toast.success("Login successful!", { id: toastId });
+                }
+            }
+        } catch (error: any) {
+            toast.error(error.message || error.data || "Something went wrong", {
+                id: toastId,
+            });
+        }
     };
 
-    // Convert specializations array to options format
-    // const specializationOptions = specializations?.map((spec) => ({
-    //     value: spec,
-    //     label: spec,
-    // })) || [];
-
-    const specializationOptions: SelectOptions = [];
+    const specializationOptions: SelectOptions =
+        specializations?.map((spec) => ({
+            value: spec,
+            label: spec,
+        })) || [];
 
     return (
         <DFrom
             onSubmit={handleDoctorRegister}
             resolver={zodResolver(doctorRegisterSchema)}
+            defaultValues={doctorRegisterDefaultValues}
         >
-            <DInput name="name" label="Name" placeholder="Enter your Name" />
-            <DInput name="email" label="Email" placeholder="Enter you email" />
+            <DInput name="name" label="Name" placeholder="Enter your name" />
+            <DInput name="email" label="Email" placeholder="Enter your email" />
             <DInput
                 name="password"
                 label="Password"
@@ -39,7 +77,7 @@ const DoctorForm = () => {
                 label="Specialization"
                 placeholder="Select a specialization"
                 options={specializationOptions}
-                disabled
+                disabled={isLoading}
             />
 
             <DInput
@@ -47,7 +85,9 @@ const DoctorForm = () => {
                 label="Photo URL (optional)"
                 placeholder="Enter your Photo URL"
             />
-            <Button type="submit">Create Doctor Account</Button>
+            <Button type="submit" disabled={isLoading}>
+                Create Doctor Account
+            </Button>
         </DFrom>
     );
 };

@@ -7,17 +7,15 @@ const Header = () => {
     return (
         <Container asChild>
             <header className="py-6 flex items-center justify-between">
-                <div>
-                    <Link href="/">
-                        <Image
-                            src={logo}
-                            alt="DoctorDesk"
-                            width={500}
-                            height={500}
-                            className="w-14"
-                        />
-                    </Link>
-                </div>
+                <Link href="/">
+                    <Image
+                        src={logo}
+                        alt="DoctorDesk"
+                        width={500}
+                        height={500}
+                        className="w-12"
+                    />
+                </Link>
 
                 <nav className="flex items-center gap-3">
                     <Link

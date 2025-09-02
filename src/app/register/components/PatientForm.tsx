@@ -5,10 +5,42 @@ import DInput from "@/components/form/DInput";
 import Button from "@/components/Button";
 import { FieldValues } from "react-hook-form";
 import { patientRegisterSchema } from "@/schemas/auth.schema";
+import {
+    useLoginMutation,
+    useRegisterPatientMutation,
+} from "@/redux/api/auth.api";
+import { toast } from "sonner";
+import { setToLocalStorage } from "@/utils/localStorage";
+import { authKey } from "@/constants/auth.constant";
+import { useRouter } from "next/navigation";
 
 const PatientForm = () => {
-    const handlePatientRegister = (data: FieldValues) => {
-        console.log(data);
+    const [registerPatient] = useRegisterPatientMutation();
+    const [login] = useLoginMutation();
+    const router = useRouter();
+
+    const handlePatientRegister = async (data: FieldValues) => {
+        const toastId = toast.loading("Creating account...");
+        try {
+            const registerRes = await registerPatient(data).unwrap();
+            if (registerRes) {
+                const loginRes = await login({
+                    email: registerRes.email,
+                    password: data.password,
+                    role: "PATIENT",
+                }).unwrap();
+                const token = loginRes.token;
+                if (token) {
+                    setToLocalStorage(authKey, token);
+                    router.push("/patient/dashboard");
+                    toast.success("Login successful!", { id: toastId });
+                }
+            }
+        } catch (error: any) {
+            toast.error(error.message || error.data || "Something went wrong", {
+                id: toastId,
+            });
+        }
     };
 
     return (
@@ -19,9 +51,10 @@ const PatientForm = () => {
             <DInput name="name" label="Name" placeholder="Enter your name" />
             <DInput name="email" label="Email" placeholder="Enter your email" />
             <DInput
+                type="password"
                 name="password"
                 label="Password"
-                placeholder="Enter your Password"
+                placeholder="Enter your password"
             />
             <DInput
                 name="photo_url"
