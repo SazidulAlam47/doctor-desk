@@ -5,9 +5,15 @@ type ButtonProps = {
     type?: "submit" | "reset" | "button";
     className?: string;
     children: ReactNode;
+    disabled?: boolean;
 };
 
-const Button = ({ type, className, children }: ButtonProps) => {
+const Button = ({
+    type,
+    className,
+    children,
+    disabled = false,
+}: ButtonProps) => {
     return (
         <button
             type={type}
@@ -15,6 +21,7 @@ const Button = ({ type, className, children }: ButtonProps) => {
                 "w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60",
                 className
             )}
+            disabled={disabled}
         >
             {children}
         </button>
