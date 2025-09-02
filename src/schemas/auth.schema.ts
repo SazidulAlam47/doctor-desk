@@ -1,0 +1,12 @@
+import z from "zod";
+
+export const patientRegisterSchema = z.object({
+    name: z
+        .string({ message: "Please enter your name" })
+        .min(1, "Please enter your name"),
+    email: z.email("Please enter a valid email"),
+    password: z
+        .string({ message: "Please enter your password" })
+        .min(6, "Password must be at least 6 characters"),
+    photo_url: z.url("Please enter a valid URL").optional(),
+});
