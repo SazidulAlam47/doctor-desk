@@ -1,31 +1,45 @@
+"use client";
+
+import { Dispatch, SetStateAction } from "react";
+import Button from "@/components/Button";
+import { cn } from "@/utils/cn";
+
 type TabsProps = {
     activeTab: "PATIENT" | "DOCTOR";
-    onTabChange: (tab: "PATIENT" | "DOCTOR") => void;
+    setActiveTab: Dispatch<SetStateAction<"PATIENT" | "DOCTOR">>;
 };
 
-const Tabs = ({ activeTab, onTabChange }: TabsProps) => {
+const Tabs = ({ activeTab, setActiveTab }: TabsProps) => {
     return (
         <div className="flex rounded-lg border bg-white p-1">
-            <button
-                onClick={() => onTabChange("PATIENT")}
-                className={`flex-1 rounded-md px-4 py-2 text-sm font-medium ${
-                    activeTab === "PATIENT"
-                        ? "bg-blue-600 text-white"
-                        : "text-gray-700 hover:bg-gray-100"
-                }`}
+            <Button
+                type="button"
+                onClick={() => setActiveTab("PATIENT")}
+                className={cn(
+                    "flex-1 rounded-md px-4 py-2 text-sm font-medium",
+                    {
+                        "bg-blue-600 text-white": activeTab === "PATIENT",
+                        "bg-transparent text-gray-700 hover:bg-gray-100":
+                            activeTab !== "PATIENT",
+                    }
+                )}
             >
                 Patient
-            </button>
-            <button
-                onClick={() => onTabChange("DOCTOR")}
-                className={`flex-1 rounded-md px-4 py-2 text-sm font-medium ${
-                    activeTab === "DOCTOR"
-                        ? "bg-blue-600 text-white"
-                        : "text-gray-700 hover:bg-gray-100"
-                }`}
+            </Button>
+            <Button
+                type="button"
+                onClick={() => setActiveTab("DOCTOR")}
+                className={cn(
+                    "flex-1 rounded-md px-4 py-2 text-sm font-medium",
+                    {
+                        "bg-blue-600 text-white": activeTab !== "PATIENT",
+                        "bg-transparent text-gray-700 hover:bg-gray-100":
+                            activeTab === "PATIENT",
+                    }
+                )}
             >
                 Doctor
-            </button>
+            </Button>
         </div>
     );
 };

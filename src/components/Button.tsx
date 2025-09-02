@@ -6,6 +6,7 @@ type ButtonProps = {
     className?: string;
     children: ReactNode;
     disabled?: boolean;
+    onClick?: () => void;
 };
 
 const Button = ({
@@ -13,6 +14,7 @@ const Button = ({
     className,
     children,
     disabled = false,
+    onClick,
 }: ButtonProps) => {
     return (
         <button
@@ -22,6 +24,7 @@ const Button = ({
                 className
             )}
             disabled={disabled}
+            onClick={onClick}
         >
             {children}
         </button>

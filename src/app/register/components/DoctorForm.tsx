@@ -1,3 +1,4 @@
+"use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import DFrom from "@/components/form/DFrom";
 import DInput from "@/components/form/DInput";
