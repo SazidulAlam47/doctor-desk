@@ -2,6 +2,10 @@
 
 A modern, responsive appointment management system built with Next.js, TypeScript, Tailwind CSS, RTK Query, and Zod.
 
+## Live Demo
+
+Live Demo: https://doctordesk.vercel.app
+
 ## Overview
 
 Doctor Desk is a frontend implementation of a Doctor Appointment Management System. Patients can browse doctors, filter by specialization, and book appointments. Doctors can manage and update appointment statuses. Authentication supports both Doctor and Patient roles.
