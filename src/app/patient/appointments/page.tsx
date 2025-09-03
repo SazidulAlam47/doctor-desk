@@ -14,11 +14,11 @@ import moment from "moment";
 import Swal from "sweetalert2";
 import { TAppointment } from "@/types/appointment.type";
 import { toast } from "sonner";
+import StatusSelect from "@/components/StatusSelect";
 
 const AppointmentPage = () => {
     const [page, setPage] = useState(1);
-
-    const [search, setSearch] = useState("");
+    const [status, setStatus] = useState("");
 
     const [updateAppointmentStatus] = useUpdateAppointmentStatusMutation();
 
@@ -26,7 +26,7 @@ const AppointmentPage = () => {
         useGetAllPatientAppointmentQuery({
             page,
             limit: 10,
-            search,
+            status,
         });
 
     const handleCancel = (appointment: TAppointment) => {
@@ -79,7 +79,7 @@ const AppointmentPage = () => {
                     Booked Appointments
                 </h1>
                 <div className="flex gap-2">
-                    <TableSearch setSearch={setSearch} setPage={setPage} />
+                    <StatusSelect setStatus={setStatus} setPage={setPage} />
                 </div>
             </div>
 
