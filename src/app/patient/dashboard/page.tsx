@@ -10,7 +10,7 @@ import TableSearch from "@/components/TableSearch";
 import Image from "next/image";
 import avatar from "@/assets/male-doctor-avatar.jpg";
 
-const DoctorDashboardPage = () => {
+const PatientDashboardPage = () => {
     const [page, setPage] = useState(1);
     const [specialization, setSpecialization] = useState("");
     const [search, setSearch] = useState("");
@@ -106,4 +106,4 @@ const DoctorDashboardPage = () => {
     );
 };
 
-export default DoctorDashboardPage;
+export default PatientDashboardPage;

@@ -31,6 +31,14 @@ const HeaderNav = () => {
                     >
                         Dashboard
                     </Link>
+                    {user.role === "PATIENT" && (
+                        <Link
+                            href="/patient/appointments"
+                            className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-100"
+                        >
+                            My Appointments
+                        </Link>
+                    )}
                     <button
                         onClick={handleLogout}
                         className="rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-700"
