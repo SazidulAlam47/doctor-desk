@@ -1,7 +1,7 @@
 "use client";
 import Button from "@/components/Button";
 import Container from "@/components/Container";
-import DFrom from "@/components/form/DFrom";
+import DForm from "@/components/form/DForm";
 import DInput from "@/components/form/DInput";
 import DSelect from "@/components/form/DSelect";
 import SectionHeading from "@/components/SectionHeading";
@@ -52,7 +52,7 @@ const LoginPage = () => {
                 />
 
                 <div className="mt-6 rounded-lg border bg-white p-5">
-                    <DFrom
+                    <DForm
                         onSubmit={handleLogin}
                         resolver={zodResolver(loginSchema)}
                         defaultValues={loginDefaultValues}
@@ -75,7 +75,7 @@ const LoginPage = () => {
                             options={roleOptions}
                         />
                         <Button type="submit">Login</Button>
-                    </DFrom>
+                    </DForm>
                 </div>
                 <p className="mt-4 text-center text-sm text-gray-600">
                     New to Doctor Desk?{" "}

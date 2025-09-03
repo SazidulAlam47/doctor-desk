@@ -1,6 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import DFrom from "@/components/form/DFrom";
+import DForm from "@/components/form/DForm";
 import DInput from "@/components/form/DInput";
 import DSelect, { SelectOptions } from "@/components/form/DSelect";
 import { FieldValues } from "react-hook-form";
@@ -60,7 +60,7 @@ const DoctorForm = () => {
         })) || [];
 
     return (
-        <DFrom
+        <DForm
             onSubmit={handleDoctorRegister}
             resolver={zodResolver(doctorRegisterSchema)}
             defaultValues={doctorRegisterDefaultValues}
@@ -90,7 +90,7 @@ const DoctorForm = () => {
             <Button type="submit" disabled={isLoading}>
                 Create Doctor Account
             </Button>
-        </DFrom>
+        </DForm>
     );
 };
 

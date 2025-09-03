@@ -15,7 +15,7 @@ const doctorApi = baseApi.injectEndpoints({
                     meta,
                 };
             },
-            providesTags: ["specialization"],
+            providesTags: ["doctor"],
         }),
     }),
 });

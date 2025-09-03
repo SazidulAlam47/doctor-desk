@@ -25,7 +25,7 @@ type THFormProps = {
     className?: string;
 } & TFormConfig;
 
-const DFrom = ({
+const DForm = ({
     children,
     onSubmit,
     fncRef = undefined,
@@ -74,4 +74,4 @@ const DFrom = ({
     );
 };
 
-export default DFrom;
+export default DForm;

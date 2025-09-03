@@ -25,7 +25,7 @@ const authApi = baseApi.injectEndpoints({
                 method: "POST",
                 data,
             }),
-            invalidatesTags: ["me"],
+            invalidatesTags: ["me", "doctor"],
         }),
     }),
 });

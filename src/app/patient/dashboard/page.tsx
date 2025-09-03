@@ -9,6 +9,7 @@ import SpecializationSelect from "./components/SpecializationSelect";
 import TableSearch from "@/components/TableSearch";
 import Image from "next/image";
 import avatar from "@/assets/male-doctor-avatar.jpg";
+import BookAppointmentModal from "./components/BookAppointmentModal";
 
 const PatientDashboardPage = () => {
     const [page, setPage] = useState(1);
@@ -49,7 +50,6 @@ const PatientDashboardPage = () => {
                                 className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-gray-200"
                             >
                                 <div className="p-6">
-                                    {/* Profile Photo */}
                                     <div className="flex justify-center mb-4">
                                         <div className="w-20 h-20 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center relative">
                                             <Image
@@ -62,28 +62,22 @@ const PatientDashboardPage = () => {
                                         </div>
                                     </div>
 
-                                    {/* Doctor Name */}
                                     <h3 className="text-lg font-semibold text-gray-900 text-center mb-2">
                                         Dr. {doctor.name}
                                     </h3>
 
-                                    {/* Email */}
                                     <p className="text-sm text-gray-600 text-center mb-3 truncate">
                                         {doctor.email}
                                     </p>
 
-                                    {/* Specialization */}
                                     <div className="flex justify-center mb-4">
                                         <span className="inline-flex px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
                                             {doctor.specialization || "General"}
                                         </span>
                                     </div>
 
-                                    {/* Book Appointment Button */}
                                     <div className="flex justify-center">
-                                        <button className="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md font-medium transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
-                                            Book Appointment
-                                        </button>
+                                        <BookAppointmentModal doctor={doctor} />
                                     </div>
                                 </div>
                             </div>

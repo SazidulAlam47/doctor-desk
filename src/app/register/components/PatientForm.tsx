@@ -1,6 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import DFrom from "@/components/form/DFrom";
+import DForm from "@/components/form/DForm";
 import DInput from "@/components/form/DInput";
 import Button from "@/components/Button";
 import { FieldValues } from "react-hook-form";
@@ -46,7 +46,7 @@ const PatientForm = () => {
     };
 
     return (
-        <DFrom
+        <DForm
             onSubmit={handlePatientRegister}
             resolver={zodResolver(patientRegisterSchema)}
         >
@@ -64,7 +64,7 @@ const PatientForm = () => {
                 placeholder="Enter your Photo URL"
             />
             <Button type="submit">Create Patient Account</Button>
-        </DFrom>
+        </DForm>
     );
 };
 
