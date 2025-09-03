@@ -1,9 +1,9 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
-import { authKey } from "./constants/auth.constant";
-import { decodeToken } from "./utils/jwt";
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { authKey } from './constants/auth.constant';
+import { decodeToken } from './utils/jwt';
 
-const AuthRoutes = ["/login", "/register"];
+const AuthRoutes = ['/login', '/register'];
 
 const roleBasedPrivateRoutes = {
     PATIENT: [/^\/patient/],
@@ -20,7 +20,7 @@ export function middleware(request: NextRequest) {
         if (AuthRoutes.includes(pathname)) {
             return NextResponse.next();
         }
-        return NextResponse.redirect(new URL("/login", request.url));
+        return NextResponse.redirect(new URL('/login', request.url));
     }
 
     // role based routes
@@ -29,9 +29,9 @@ export function middleware(request: NextRequest) {
         return NextResponse.next();
     }
 
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(new URL('/', request.url));
 }
 
 export const config = {
-    matcher: ["/login", "/register", "/patient/:page*", "/doctor/:page*"],
+    matcher: ['/login', '/register', '/patient/:page*', '/doctor/:page*'],
 };

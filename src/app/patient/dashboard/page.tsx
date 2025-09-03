@@ -1,21 +1,21 @@
-"use client";
+'use client';
 
-import Container from "@/components/Container";
-import Loader from "@/components/Loader";
-import { useGetAllDoctorsQuery } from "@/redux/api/doctorApi";
-import { useState } from "react";
-import PaginationSection from "@/components/PaginationSection";
-import SpecializationSelect from "./components/SpecializationSelect";
-import TableSearch from "@/components/TableSearch";
-import Image from "next/image";
-import avatar from "@/assets/male-doctor-avatar.jpg";
-import BookAppointmentModal from "./components/BookAppointmentModal";
-import Chip from "@/components/Chip";
+import Container from '@/components/Container';
+import Loader from '@/components/Loader';
+import { useGetAllDoctorsQuery } from '@/redux/api/doctorApi';
+import { useState } from 'react';
+import PaginationSection from '@/components/PaginationSection';
+import SpecializationSelect from './components/SpecializationSelect';
+import TableSearch from '@/components/TableSearch';
+import Image from 'next/image';
+import avatar from '@/assets/male-doctor-avatar.jpg';
+import BookAppointmentModal from './components/BookAppointmentModal';
+import Chip from '@/components/Chip';
 
 const PatientDashboardPage = () => {
     const [page, setPage] = useState(1);
-    const [specialization, setSpecialization] = useState("");
-    const [search, setSearch] = useState("");
+    const [specialization, setSpecialization] = useState('');
+    const [search, setSearch] = useState('');
     const { data: doctorsData, isLoading } = useGetAllDoctorsQuery({
         page,
         limit: 12,
@@ -73,7 +73,7 @@ const PatientDashboardPage = () => {
                                 <div className="flex justify-center mb-4">
                                     <Chip
                                         label={
-                                            doctor.specialization || "General"
+                                            doctor.specialization || 'General'
                                         }
                                         variant="blue"
                                     />

@@ -1,25 +1,25 @@
-"use client";
-import Container from "@/components/Container";
-import PaginationSection from "@/components/PaginationSection";
+'use client';
+import Container from '@/components/Container';
+import PaginationSection from '@/components/PaginationSection';
 import {
     useGetAllDoctorAppointmentQuery,
     useUpdateAppointmentStatusMutation,
-} from "@/redux/api/appointmentApi";
-import { useState } from "react";
-import Button from "@/components/Button";
-import Loader from "@/components/Loader";
-import Chip from "@/components/Chip";
-import moment from "moment";
-import Swal from "sweetalert2";
-import { TAppointment } from "@/types/appointment.type";
-import { toast } from "sonner";
-import StatusSelect from "@/components/StatusSelect";
-import DateFilter from "./components/DateFilter";
+} from '@/redux/api/appointmentApi';
+import { useState } from 'react';
+import Button from '@/components/Button';
+import Loader from '@/components/Loader';
+import Chip from '@/components/Chip';
+import moment from 'moment';
+import Swal from 'sweetalert2';
+import { TAppointment } from '@/types/appointment.type';
+import { toast } from 'sonner';
+import StatusSelect from '@/components/StatusSelect';
+import DateFilter from './components/DateFilter';
 
 const DoctorDashboardPage = () => {
     const [page, setPage] = useState(1);
-    const [status, setStatus] = useState("");
-    const [date, setDate] = useState("");
+    const [status, setStatus] = useState('');
+    const [date, setDate] = useState('');
 
     const [updateAppointmentStatus] = useUpdateAppointmentStatusMutation();
 
@@ -33,37 +33,37 @@ const DoctorDashboardPage = () => {
 
     const handleCancel = (appointment: TAppointment) => {
         Swal.fire({
-            title: "Cancel Appointment?",
+            title: 'Cancel Appointment?',
             text: `Cancel Appointment with ${
                 appointment.patient.name
-            } on ${moment(appointment.date).format("D MMM, YY")}?`,
-            icon: "warning",
+            } on ${moment(appointment.date).format('D MMM, YY')}?`,
+            icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: "#d33",
-            cancelButtonColor: "#3085d6",
-            confirmButtonText: "Yes, Cancel it!",
-            cancelButtonText: "No",
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, Cancel it!',
+            cancelButtonText: 'No',
         }).then(async (result) => {
             if (result.isConfirmed) {
-                const toastId = toast.loading("Canceling Appointment...");
+                const toastId = toast.loading('Canceling Appointment...');
 
                 const data = {
-                    status: "CANCELLED",
+                    status: 'CANCELLED',
                     appointment_id: appointment.id,
                 };
 
                 try {
                     await updateAppointmentStatus(data).unwrap();
 
-                    toast.success("Your Appointment has been Canceled", {
+                    toast.success('Your Appointment has been Canceled', {
                         id: toastId,
                     });
                 } catch (error: any) {
                     toast.error(
-                        error.message || error.data || "Something went wrong",
+                        error.message || error.data || 'Something went wrong',
                         {
                             id: toastId,
-                        }
+                        },
                     );
                 }
             }
@@ -72,37 +72,37 @@ const DoctorDashboardPage = () => {
 
     const handleComplete = (appointment: TAppointment) => {
         Swal.fire({
-            title: "Complete Appointment?",
+            title: 'Complete Appointment?',
             text: `Complete Appointment with ${
                 appointment.patient.name
-            } on ${moment(appointment.date).format("D MMM, YY")}?`,
-            icon: "warning",
+            } on ${moment(appointment.date).format('D MMM, YY')}?`,
+            icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Yes, Complete it!",
-            cancelButtonText: "No",
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, Complete it!',
+            cancelButtonText: 'No',
         }).then(async (result) => {
             if (result.isConfirmed) {
-                const toastId = toast.loading("Completing Appointment...");
+                const toastId = toast.loading('Completing Appointment...');
 
                 const data = {
-                    status: "COMPLETED",
+                    status: 'COMPLETED',
                     appointment_id: appointment.id,
                 };
 
                 try {
                     await updateAppointmentStatus(data).unwrap();
 
-                    toast.success("Your Appointment has been Completed", {
+                    toast.success('Your Appointment has been Completed', {
                         id: toastId,
                     });
                 } catch (error: any) {
                     toast.error(
-                        error.message || error.data || "Something went wrong",
+                        error.message || error.data || 'Something went wrong',
                         {
                             id: toastId,
-                        }
+                        },
                     );
                 }
             }
@@ -156,34 +156,34 @@ const DoctorDashboardPage = () => {
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                                             {moment(appointment.date).format(
-                                                "Do MMMM, YYYY"
+                                                'Do MMMM, YYYY',
                                             )}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm">
                                             <Chip
                                                 label={
                                                     appointment.status ||
-                                                    "PENDING"
+                                                    'PENDING'
                                                 }
                                                 variant={
                                                     appointment.status ===
-                                                    "PENDING"
-                                                        ? "yellow"
+                                                    'PENDING'
+                                                        ? 'yellow'
                                                         : appointment.status ===
-                                                          "COMPLETED"
-                                                        ? "green"
-                                                        : "red"
+                                                            'COMPLETED'
+                                                          ? 'green'
+                                                          : 'red'
                                                 }
                                             />
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm flex items-center gap-3">
                                             {appointment.status ===
-                                                "PENDING" && (
+                                                'PENDING' && (
                                                 <>
                                                     <Button
                                                         onClick={() =>
                                                             handleComplete(
-                                                                appointment
+                                                                appointment,
                                                             )
                                                         }
                                                         className="w-auto px-2.5 py-1.5 bg-green-600 hover:bg-green-700"
@@ -193,7 +193,7 @@ const DoctorDashboardPage = () => {
                                                     <Button
                                                         onClick={() =>
                                                             handleCancel(
-                                                                appointment
+                                                                appointment,
                                                             )
                                                         }
                                                         className="w-auto px-2.5 py-1.5 bg-red-600 hover:bg-red-700"
@@ -204,7 +204,7 @@ const DoctorDashboardPage = () => {
                                             )}
                                         </td>
                                     </tr>
-                                )
+                                ),
                             )}
                         </tbody>
                     </table>

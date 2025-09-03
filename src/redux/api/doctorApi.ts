@@ -1,12 +1,12 @@
-import { TMeta, TUser } from "@/types";
-import { baseApi } from "./baseApi";
+import { TMeta, TUser } from '@/types';
+import { baseApi } from './baseApi';
 
 const doctorApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
         getAllDoctors: build.query({
             query: (args: Record<string, unknown>) => ({
-                url: "/doctors",
-                method: "GET",
+                url: '/doctors',
+                method: 'GET',
                 params: args,
             }),
             transformResponse: (response: TUser[], meta: TMeta) => {
@@ -15,7 +15,7 @@ const doctorApi = baseApi.injectEndpoints({
                     meta,
                 };
             },
-            providesTags: ["doctor"],
+            providesTags: ['doctor'],
         }),
     }),
 });

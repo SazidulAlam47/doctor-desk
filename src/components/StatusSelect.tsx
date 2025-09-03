@@ -1,6 +1,6 @@
-import { SelectOptions } from "@/components/form/DSelect";
-import { statusOptions } from "@/constants/appointment.constant";
-import { Dispatch, SetStateAction, ChangeEvent } from "react";
+import { SelectOptions } from '@/components/form/DSelect';
+import { statusOptions } from '@/constants/appointment.constant';
+import { Dispatch, SetStateAction, ChangeEvent } from 'react';
 
 type StatusSelectProps = {
     setStatus: Dispatch<SetStateAction<string>>;

@@ -1,16 +1,16 @@
-import type { BaseQueryFn } from "@reduxjs/toolkit/query";
-import type { AxiosRequestConfig, AxiosError } from "axios";
-import axiosInstance from "./axiosInstance";
-import { TMeta } from "@/types";
+import type { BaseQueryFn } from '@reduxjs/toolkit/query';
+import type { AxiosRequestConfig, AxiosError } from 'axios';
+import axiosInstance from './axiosInstance';
+import { TMeta } from '@/types';
 
 const axiosBaseQuery =
     (): BaseQueryFn<
         {
             url: string;
-            method?: AxiosRequestConfig["method"];
-            data?: AxiosRequestConfig["data"];
-            params?: AxiosRequestConfig["params"];
-            headers?: AxiosRequestConfig["headers"];
+            method?: AxiosRequestConfig['method'];
+            data?: AxiosRequestConfig['data'];
+            params?: AxiosRequestConfig['params'];
+            headers?: AxiosRequestConfig['headers'];
             contentType?: string;
             meta?: TMeta;
         },
@@ -25,7 +25,7 @@ const axiosBaseQuery =
                 data,
                 params,
                 headers: {
-                    "Content-Type": contentType || "application/json",
+                    'Content-Type': contentType || 'application/json',
                     ...headers,
                 },
             });

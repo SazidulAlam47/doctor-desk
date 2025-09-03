@@ -1,16 +1,16 @@
-import React, { useState } from "react";
-import Button from "@/components/Button";
-import "react-responsive-modal/styles.css";
-import { Modal } from "react-responsive-modal";
-import DInput from "@/components/form/DInput";
-import DForm from "@/components/form/DForm";
-import { FieldValues } from "react-hook-form";
-import { TUser } from "@/types";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { bookAppointmentSchema } from "@/schemas/appointment.schema";
-import { toast } from "sonner";
-import { useCreateAppointmentMutation } from "@/redux/api/appointmentApi";
-import { useRouter } from "next/navigation";
+import React, { useState } from 'react';
+import Button from '@/components/Button';
+import 'react-responsive-modal/styles.css';
+import { Modal } from 'react-responsive-modal';
+import DInput from '@/components/form/DInput';
+import DForm from '@/components/form/DForm';
+import { FieldValues } from 'react-hook-form';
+import { TUser } from '@/types';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { bookAppointmentSchema } from '@/schemas/appointment.schema';
+import { toast } from 'sonner';
+import { useCreateAppointmentMutation } from '@/redux/api/appointmentApi';
+import { useRouter } from 'next/navigation';
 
 type BookAppointmentModalProps = {
     doctor: TUser;
@@ -30,15 +30,15 @@ const BookAppointmentModal = ({ doctor }: BookAppointmentModalProps) => {
             date: data.date,
         };
 
-        const toastId = toast.loading("Booking Appointment...");
+        const toastId = toast.loading('Booking Appointment...');
 
         try {
             await createAppointment(newAppointment).unwrap();
 
-            router.push("/patient/appointments");
-            toast.success("Appointment booked!", { id: toastId });
+            router.push('/patient/appointments');
+            toast.success('Appointment booked!', { id: toastId });
         } catch (error: any) {
-            toast.error(error.message || error.data || "Something went wrong", {
+            toast.error(error.message || error.data || 'Something went wrong', {
                 id: toastId,
             });
         }

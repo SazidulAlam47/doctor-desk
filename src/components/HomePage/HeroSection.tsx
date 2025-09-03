@@ -1,7 +1,7 @@
-import Link from "next/link";
-import Container from "../Container";
-import heroImage from "@/assets/hero.png";
-import Image from "next/image";
+import Link from 'next/link';
+import Container from '../Container';
+import heroImage from '@/assets/hero.png';
+import Image from 'next/image';
 
 const HeroSection = () => {
     return (

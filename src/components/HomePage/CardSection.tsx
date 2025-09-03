@@ -1,5 +1,5 @@
-import Container from "../Container";
-import SingleCard from "./SingleCard";
+import Container from '../Container';
+import SingleCard from './SingleCard';
 
 const CardSection = () => {
     return (

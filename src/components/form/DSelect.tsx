@@ -1,6 +1,6 @@
-import { useController, useFormContext } from "react-hook-form";
-import DFormError from "./DFormError";
-import { cn } from "@/utils/cn";
+import { useController, useFormContext } from 'react-hook-form';
+import DFormError from './DFormError';
+import { cn } from '@/utils/cn';
 
 export type SelectOptions = { value: string; label: string }[];
 
@@ -15,7 +15,7 @@ type DSelectProps = {
 const DSelect = ({
     label,
     name,
-    placeholder = "Select an option",
+    placeholder = 'Select an option',
     disabled = false,
     options,
 }: DSelectProps) => {
@@ -37,8 +37,8 @@ const DSelect = ({
             <select
                 {...field}
                 className={cn(
-                    "mt-1 w-full rounded-md border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600",
-                    { "ring-1 ring-red-600": error }
+                    'mt-1 w-full rounded-md border bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600',
+                    { 'ring-1 ring-red-600': error },
                 )}
                 disabled={disabled}
             >

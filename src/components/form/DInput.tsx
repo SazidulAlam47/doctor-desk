@@ -1,6 +1,6 @@
-import { useController, useFormContext } from "react-hook-form";
-import DFormError from "./DFormError";
-import { cn } from "@/utils/cn";
+import { useController, useFormContext } from 'react-hook-form';
+import DFormError from './DFormError';
+import { cn } from '@/utils/cn';
 
 type THInputProps = {
     label: string;
@@ -13,7 +13,7 @@ type THInputProps = {
 const DInput = ({
     label,
     name,
-    type = "text",
+    type = 'text',
     placeholder,
     disabled = false,
 }: THInputProps) => {
@@ -36,8 +36,8 @@ const DInput = ({
                 {...field}
                 type={type}
                 className={cn(
-                    "mt-1 w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600",
-                    { "ring-1 ring-red-600": error }
+                    'mt-1 w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600',
+                    { 'ring-1 ring-red-600': error },
                 )}
                 placeholder={placeholder}
                 disabled={disabled}

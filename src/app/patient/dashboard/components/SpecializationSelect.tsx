@@ -1,6 +1,6 @@
-import { SelectOptions } from "@/components/form/DSelect";
-import { useGetAllSpecializationsQuery } from "@/redux/api/specializationApi";
-import { Dispatch, SetStateAction, ChangeEvent } from "react";
+import { SelectOptions } from '@/components/form/DSelect';
+import { useGetAllSpecializationsQuery } from '@/redux/api/specializationApi';
+import { Dispatch, SetStateAction, ChangeEvent } from 'react';
 
 type SpecializationSelectProps = {
     setSpecialization: Dispatch<SetStateAction<string>>;

@@ -1,19 +1,19 @@
-"use client";
-import { zodResolver } from "@hookform/resolvers/zod";
-import DForm from "@/components/form/DForm";
-import DInput from "@/components/form/DInput";
-import Button from "@/components/Button";
-import { FieldValues } from "react-hook-form";
-import { patientRegisterSchema } from "@/schemas/auth.schema";
+'use client';
+import { zodResolver } from '@hookform/resolvers/zod';
+import DForm from '@/components/form/DForm';
+import DInput from '@/components/form/DInput';
+import Button from '@/components/Button';
+import { FieldValues } from 'react-hook-form';
+import { patientRegisterSchema } from '@/schemas/auth.schema';
 import {
     useLoginMutation,
     useRegisterPatientMutation,
-} from "@/redux/api/authApi";
-import { toast } from "sonner";
-import { setToLocalStorage } from "@/utils/localStorage";
-import { authKey } from "@/constants/auth.constant";
-import { useRouter } from "next/navigation";
-import { setCookies } from "@/services/actions/cookiesAction";
+} from '@/redux/api/authApi';
+import { toast } from 'sonner';
+import { setToLocalStorage } from '@/utils/localStorage';
+import { authKey } from '@/constants/auth.constant';
+import { useRouter } from 'next/navigation';
+import { setCookies } from '@/services/actions/cookiesAction';
 
 const PatientForm = () => {
     const [registerPatient] = useRegisterPatientMutation();
@@ -21,25 +21,25 @@ const PatientForm = () => {
     const router = useRouter();
 
     const handlePatientRegister = async (data: FieldValues) => {
-        const toastId = toast.loading("Creating account...");
+        const toastId = toast.loading('Creating account...');
         try {
             const registerRes = await registerPatient(data).unwrap();
             if (registerRes) {
                 const loginRes = await login({
                     email: registerRes.email,
                     password: data.password,
-                    role: "PATIENT",
+                    role: 'PATIENT',
                 }).unwrap();
                 const token = loginRes.token;
                 if (token) {
                     setToLocalStorage(authKey, token);
                     await setCookies(authKey, token);
-                    router.push("/patient/dashboard");
-                    toast.success("Login successful!", { id: toastId });
+                    router.push('/patient/dashboard');
+                    toast.success('Login successful!', { id: toastId });
                 }
             }
         } catch (error: any) {
-            toast.error(error.message || error.data || "Something went wrong", {
+            toast.error(error.message || error.data || 'Something went wrong', {
                 id: toastId,
             });
         }

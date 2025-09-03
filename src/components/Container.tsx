@@ -1,6 +1,6 @@
-import { cn } from "@/utils/cn";
-import { Slot } from "@radix-ui/react-slot";
-import { forwardRef, HTMLAttributes, ReactNode } from "react";
+import { cn } from '@/utils/cn';
+import { Slot } from '@radix-ui/react-slot';
+import { forwardRef, HTMLAttributes, ReactNode } from 'react';
 
 type ContainerProps = {
     asChild?: boolean;
@@ -10,20 +10,20 @@ type ContainerProps = {
 
 const Container = forwardRef<HTMLDivElement, ContainerProps>(
     ({ asChild, children, className, ...props }, ref) => {
-        const Component = asChild ? Slot : "div";
+        const Component = asChild ? Slot : 'div';
 
         return (
             <Component
                 ref={ref}
-                className={cn("container mx-auto px-3 md:px-6", className)}
+                className={cn('container mx-auto px-3 md:px-6', className)}
                 {...props}
             >
                 {children}
             </Component>
         );
-    }
+    },
 );
 
-Container.displayName = "Container"; // Good practice for debugging with React DevTools
+Container.displayName = 'Container'; // Good practice for debugging with React DevTools
 
 export default Container;

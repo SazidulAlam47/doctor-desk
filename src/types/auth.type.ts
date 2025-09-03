@@ -1,4 +1,4 @@
-export type TRole = "DOCTOR" | "PATIENT";
+export type TRole = 'DOCTOR' | 'PATIENT';
 
 export type TUser = {
     id: string;

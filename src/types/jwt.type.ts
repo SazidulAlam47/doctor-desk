@@ -1,4 +1,4 @@
-import { TRole } from "./auth.type";
+import { TRole } from './auth.type';
 
 export type TDecodedUser = {
     userId: string;

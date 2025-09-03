@@ -1,5 +1,5 @@
-import { Dispatch, FormEvent, SetStateAction } from "react";
-import { CiSearch } from "react-icons/ci";
+import { Dispatch, FormEvent, SetStateAction } from 'react';
+import { CiSearch } from 'react-icons/ci';
 
 type TableSearchProps = {
     setSearch: Dispatch<SetStateAction<string>>;
@@ -11,7 +11,7 @@ const TableSearch = ({ setSearch, setPage }: TableSearchProps) => {
         e.preventDefault();
         const form = e.currentTarget;
         const data = new FormData(form);
-        const value = (data.get("search") ?? "").toString().trim();
+        const value = (data.get('search') ?? '').toString().trim();
         setSearch(value);
         setPage(1);
     };

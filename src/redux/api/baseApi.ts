@@ -1,9 +1,9 @@
-import axiosBaseQuery from "@/helpers/axios/axiosBaseQuery";
-import { createApi } from "@reduxjs/toolkit/query/react";
+import axiosBaseQuery from '@/helpers/axios/axiosBaseQuery';
+import { createApi } from '@reduxjs/toolkit/query/react';
 
 export const baseApi = createApi({
-    reducerPath: "api",
+    reducerPath: 'api',
     baseQuery: axiosBaseQuery(),
     endpoints: () => ({}),
-    tagTypes: ["me", "specialization", "doctor", "appointment"],
+    tagTypes: ['me', 'specialization', 'doctor', 'appointment'],
 });

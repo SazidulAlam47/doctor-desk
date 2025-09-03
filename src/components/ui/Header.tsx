@@ -1,11 +1,11 @@
-import Link from "next/link";
-import Container from "../Container";
-import Image from "next/image";
-import logo from "@/assets/logo.png";
-import dynamic from "next/dynamic";
+import Link from 'next/link';
+import Container from '../Container';
+import Image from 'next/image';
+import logo from '@/assets/logo.png';
+import dynamic from 'next/dynamic';
 
 const Header = () => {
-    const HeaderNav = dynamic(() => import("./HeaderNav"), {
+    const HeaderNav = dynamic(() => import('./HeaderNav'), {
         ssr: false,
     });
     return (

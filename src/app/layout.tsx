@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import Header from "@/components/ui/Header";
-import Footer from "@/components/ui/Footer";
-import Providers from "@/providers/Providers";
-import { Toaster } from "sonner";
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+import Header from '@/components/ui/Header';
+import Footer from '@/components/ui/Footer';
+import Providers from '@/providers/Providers';
+import { Toaster } from 'sonner';
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-    title: "Doctor Desk",
-    description: "Doctor Appointment website",
+    title: 'Doctor Desk',
+    description: 'Doctor Appointment website',
 };
 
 export default function RootLayout({

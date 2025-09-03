@@ -1,21 +1,21 @@
-import { TAppointment } from "@/types/appointment.type";
-import { baseApi } from "./baseApi";
-import { TMeta } from "@/types";
+import { TAppointment } from '@/types/appointment.type';
+import { baseApi } from './baseApi';
+import { TMeta } from '@/types';
 
 const appointmentApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
         createAppointment: build.mutation<TAppointment, any>({
             query: (data) => ({
-                url: "/appointments",
-                method: "POST",
+                url: '/appointments',
+                method: 'POST',
                 data,
             }),
-            invalidatesTags: ["appointment"],
+            invalidatesTags: ['appointment'],
         }),
         getAllDoctorAppointment: build.query({
             query: (args: Record<string, unknown>) => ({
-                url: "/appointments/doctor",
-                method: "GET",
+                url: '/appointments/doctor',
+                method: 'GET',
                 params: args,
             }),
             transformResponse: (response: TAppointment[], meta: TMeta) => {
@@ -24,12 +24,12 @@ const appointmentApi = baseApi.injectEndpoints({
                     meta,
                 };
             },
-            providesTags: ["appointment"],
+            providesTags: ['appointment'],
         }),
         getAllPatientAppointment: build.query({
             query: (args: Record<string, unknown>) => ({
-                url: "/appointments/patient",
-                method: "GET",
+                url: '/appointments/patient',
+                method: 'GET',
                 params: args,
             }),
             transformResponse: (response: TAppointment[], meta: TMeta) => {
@@ -38,15 +38,15 @@ const appointmentApi = baseApi.injectEndpoints({
                     meta,
                 };
             },
-            providesTags: ["appointment"],
+            providesTags: ['appointment'],
         }),
         updateAppointmentStatus: build.mutation<TAppointment, any>({
             query: (data) => ({
-                url: "/appointments/update-status",
-                method: "PATCH",
+                url: '/appointments/update-status',
+                method: 'PATCH',
                 data,
             }),
-            invalidatesTags: ["appointment"],
+            invalidatesTags: ['appointment'],
         }),
     }),
 });

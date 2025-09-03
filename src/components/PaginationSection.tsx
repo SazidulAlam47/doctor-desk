@@ -1,6 +1,6 @@
-import { TMeta } from "@/types";
-import Pagination from "./Pagination";
-import { Dispatch, SetStateAction } from "react";
+import { TMeta } from '@/types';
+import Pagination from './Pagination';
+import { Dispatch, SetStateAction } from 'react';
 
 type PaginationSectionProps = {
     meta?: TMeta;
@@ -18,9 +18,9 @@ const PaginationSection = ({
             {meta && (
                 <div className="mt-2 flex items-center justify-between">
                     <div className="text-sm text-gray-700">
-                        Showing <span className="font-medium">{meta.page}</span>{" "}
-                        of{" "}
-                        <span className="font-medium">{meta.totalPages}</span>{" "}
+                        Showing <span className="font-medium">{meta.page}</span>{' '}
+                        of{' '}
+                        <span className="font-medium">{meta.totalPages}</span>{' '}
                         pages
                     </div>
                     <Pagination
@@ -29,7 +29,7 @@ const PaginationSection = ({
                         totalPage={meta.totalPages}
                     />
                     <div className="text-sm text-gray-700">
-                        Total: <span className="font-medium">{meta.total}</span>{" "}
+                        Total: <span className="font-medium">{meta.total}</span>{' '}
                         {dataName}
                     </div>
                 </div>

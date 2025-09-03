@@ -1,21 +1,21 @@
-"use client";
-import { getUser, userLogout } from "@/utils/user";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+'use client';
+import { getUser, userLogout } from '@/utils/user';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 
 const HeaderNav = () => {
     const router = useRouter();
     const user = getUser();
 
     const handleLogout = async () => {
-        const toastId = toast.loading("Logging out...");
+        const toastId = toast.loading('Logging out...');
         try {
             await userLogout();
             router.refresh();
-            toast.success("Logged out successfully", { id: toastId });
+            toast.success('Logged out successfully', { id: toastId });
         } catch (error: any) {
-            toast.error(error.message || "Something went wrong", {
+            toast.error(error.message || 'Something went wrong', {
                 id: toastId,
             });
         }
@@ -31,7 +31,7 @@ const HeaderNav = () => {
                     >
                         Dashboard
                     </Link>
-                    {user.role === "PATIENT" && (
+                    {user.role === 'PATIENT' && (
                         <Link
                             href="/patient/appointments"
                             className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-100"

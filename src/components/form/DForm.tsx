@@ -1,12 +1,12 @@
 /* eslint-disable no-unused-vars */
-import { cn } from "@/utils/cn";
-import { ReactNode, RefObject, useImperativeHandle } from "react";
+import { cn } from '@/utils/cn';
+import { ReactNode, RefObject, useImperativeHandle } from 'react';
 import {
     useForm,
     FormProvider,
     FieldValues,
     SubmitHandler,
-} from "react-hook-form";
+} from 'react-hook-form';
 
 export type TUFromFncRef = {
     resetFrom: () => void;
@@ -66,7 +66,7 @@ const DForm = ({
         <FormProvider {...methods}>
             <form
                 onSubmit={methods.handleSubmit(onSubmit)}
-                className={cn("space-y-4", className)}
+                className={cn('space-y-4', className)}
             >
                 {children}
             </form>

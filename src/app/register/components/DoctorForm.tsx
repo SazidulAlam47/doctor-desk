@@ -1,24 +1,24 @@
-"use client";
-import { zodResolver } from "@hookform/resolvers/zod";
-import DForm from "@/components/form/DForm";
-import DInput from "@/components/form/DInput";
-import DSelect, { SelectOptions } from "@/components/form/DSelect";
-import { FieldValues } from "react-hook-form";
-import { doctorRegisterSchema } from "@/schemas/auth.schema";
-import Button from "@/components/Button";
-import { useGetAllSpecializationsQuery } from "@/redux/api/specializationApi";
+'use client';
+import { zodResolver } from '@hookform/resolvers/zod';
+import DForm from '@/components/form/DForm';
+import DInput from '@/components/form/DInput';
+import DSelect, { SelectOptions } from '@/components/form/DSelect';
+import { FieldValues } from 'react-hook-form';
+import { doctorRegisterSchema } from '@/schemas/auth.schema';
+import Button from '@/components/Button';
+import { useGetAllSpecializationsQuery } from '@/redux/api/specializationApi';
 import {
     useLoginMutation,
     useRegisterDoctorMutation,
-} from "@/redux/api/authApi";
+} from '@/redux/api/authApi';
 import {
     authKey,
     doctorRegisterDefaultValues,
-} from "@/constants/auth.constant";
-import { toast } from "sonner";
-import { useRouter } from "next/navigation";
-import { setToLocalStorage } from "@/utils/localStorage";
-import { setCookies } from "@/services/actions/cookiesAction";
+} from '@/constants/auth.constant';
+import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
+import { setToLocalStorage } from '@/utils/localStorage';
+import { setCookies } from '@/services/actions/cookiesAction';
 
 const DoctorForm = () => {
     const { data: specializations, isLoading } =
@@ -29,25 +29,25 @@ const DoctorForm = () => {
     const router = useRouter();
 
     const handleDoctorRegister = async (data: FieldValues) => {
-        const toastId = toast.loading("Creating account...");
+        const toastId = toast.loading('Creating account...');
         try {
             const registerRes = await registerDoctor(data).unwrap();
             if (registerRes) {
                 const loginRes = await login({
                     email: registerRes.email,
                     password: data.password,
-                    role: "DOCTOR",
+                    role: 'DOCTOR',
                 }).unwrap();
                 const token = loginRes.token;
                 if (token) {
                     setToLocalStorage(authKey, token);
                     await setCookies(authKey, token);
-                    router.push("/doctor/dashboard");
-                    toast.success("Login successful!", { id: toastId });
+                    router.push('/doctor/dashboard');
+                    toast.success('Login successful!', { id: toastId });
                 }
             }
         } catch (error: any) {
-            toast.error(error.message || error.data || "Something went wrong", {
+            toast.error(error.message || error.data || 'Something went wrong', {
                 id: toastId,
             });
         }

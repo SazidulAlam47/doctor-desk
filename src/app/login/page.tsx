@@ -1,31 +1,31 @@
-"use client";
-import Button from "@/components/Button";
-import Container from "@/components/Container";
-import DForm from "@/components/form/DForm";
-import DInput from "@/components/form/DInput";
-import DSelect from "@/components/form/DSelect";
-import SectionHeading from "@/components/SectionHeading";
+'use client';
+import Button from '@/components/Button';
+import Container from '@/components/Container';
+import DForm from '@/components/form/DForm';
+import DInput from '@/components/form/DInput';
+import DSelect from '@/components/form/DSelect';
+import SectionHeading from '@/components/SectionHeading';
 import {
     authKey,
     loginDefaultValues,
     roleOptions,
-} from "@/constants/auth.constant";
-import { useLoginMutation } from "@/redux/api/authApi";
-import { loginSchema } from "@/schemas/auth.schema";
-import { setCookies } from "@/services/actions/cookiesAction";
-import { setToLocalStorage } from "@/utils/localStorage";
-import { zodResolver } from "@hookform/resolvers/zod";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { FieldValues } from "react-hook-form";
-import { toast } from "sonner";
+} from '@/constants/auth.constant';
+import { useLoginMutation } from '@/redux/api/authApi';
+import { loginSchema } from '@/schemas/auth.schema';
+import { setCookies } from '@/services/actions/cookiesAction';
+import { setToLocalStorage } from '@/utils/localStorage';
+import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { FieldValues } from 'react-hook-form';
+import { toast } from 'sonner';
 
 const LoginPage = () => {
     const router = useRouter();
     const [login] = useLoginMutation();
 
     const handleLogin = async (data: FieldValues) => {
-        const toastId = toast.loading("Logging in...");
+        const toastId = toast.loading('Logging in...');
 
         try {
             const res = await login(data).unwrap();
@@ -35,10 +35,10 @@ const LoginPage = () => {
                 setToLocalStorage(authKey, token);
                 await setCookies(authKey, token);
                 router.push(`/${res.user.role.toLowerCase()}/dashboard`);
-                toast.success("Login successful!", { id: toastId });
+                toast.success('Login successful!', { id: toastId });
             }
         } catch (error: any) {
-            toast.error(error.message || error.data || "Something went wrong", {
+            toast.error(error.message || error.data || 'Something went wrong', {
                 id: toastId,
             });
         }
@@ -78,7 +78,7 @@ const LoginPage = () => {
                     </DForm>
                 </div>
                 <p className="mt-4 text-center text-sm text-gray-600">
-                    New to Doctor Desk?{" "}
+                    New to Doctor Desk?{' '}
                     <Link
                         href="/register"
                         className="text-blue-600 hover:underline"
