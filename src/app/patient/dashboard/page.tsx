@@ -33,7 +33,7 @@ const PatientDashboardPage = () => {
                 <h1 className="text-3xl font-bold text-gray-800 mb-6">
                     Available Doctors
                 </h1>
-                <div className="flex gap-2">
+                <div className="flex gap-2 items-center">
                     <SpecializationSelect
                         setSpecialization={setSpecialization}
                         setPage={setPage}
@@ -71,7 +71,12 @@ const PatientDashboardPage = () => {
                                 </p>
 
                                 <div className="flex justify-center mb-4">
-                                    <Chip label={doctor.specialization || "General"} variant="blue" />
+                                    <Chip
+                                        label={
+                                            doctor.specialization || "General"
+                                        }
+                                        variant="blue"
+                                    />
                                 </div>
 
                                 <div className="flex justify-center">

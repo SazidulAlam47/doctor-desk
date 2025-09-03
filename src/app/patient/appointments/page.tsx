@@ -1,7 +1,6 @@
 "use client";
 import Container from "@/components/Container";
 import PaginationSection from "@/components/PaginationSection";
-import TableSearch from "@/components/TableSearch";
 import {
     useGetAllPatientAppointmentQuery,
     useUpdateAppointmentStatusMutation,
@@ -89,7 +88,7 @@ const AppointmentPage = () => {
                         <thead className="bg-gray-50">
                             <tr>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Doctor
+                                    Doctor Name
                                 </th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Date
@@ -128,7 +127,7 @@ const AppointmentPage = () => {
                                                     "PENDING"
                                                         ? "yellow"
                                                         : appointment.status ===
-                                                          "COMPLETE"
+                                                          "COMPLETED"
                                                         ? "green"
                                                         : "red"
                                                 }

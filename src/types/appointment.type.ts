@@ -1,6 +1,6 @@
 import { TUser } from "./auth.type";
 
-type TStatus = "COMPLETE" | "CANCELLED" | "PENDING";
+type TStatus = "COMPLETED" | "CANCELLED" | "PENDING";
 
 export type TAppointment = {
     id: string;
