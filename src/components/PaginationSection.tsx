@@ -5,9 +5,14 @@ import { Dispatch, SetStateAction } from "react";
 type PaginationSectionProps = {
     meta?: TMeta;
     setPage: Dispatch<SetStateAction<number>>;
+    dataName: string;
 };
 
-const PaginationSection = ({ meta, setPage }: PaginationSectionProps) => {
+const PaginationSection = ({
+    meta,
+    setPage,
+    dataName,
+}: PaginationSectionProps) => {
     return (
         <>
             {meta && (
@@ -25,7 +30,7 @@ const PaginationSection = ({ meta, setPage }: PaginationSectionProps) => {
                     />
                     <div className="text-sm text-gray-700">
                         Total: <span className="font-medium">{meta.total}</span>{" "}
-                        doctors
+                        {dataName}
                     </div>
                 </div>
             )}
